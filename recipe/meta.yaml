@@ -1,6 +1,6 @@
 {% set name = "pycairo" %}
-{% set version = "1.29.1" %}
-{% set sha256 = "4fbd26b4af24c9787d84cf5448e34eb8dca064b732479aaecd03109520eebd5f" %}
+{% set version = "1.29.2" %}
+{% set sha256 = "3e69fff74fe64f5ba2dfa31f67c6bdf26413342574047437d2ac520d35e9a489" %}
 
 package:
   name: {{ name }}
@@ -15,7 +15,7 @@ source:
     - test-dll-search-path.patch  # [win]
 
 build:
-  number: 3
+  number: 2
   detect_binary_files_with_prefix: true
   ignore_run_exports:
     - libglib
@@ -25,7 +25,7 @@ requirements:
     - python                                 # [build_platform != target_platform]
     - cross-python_{{ target_platform }}     # [build_platform != target_platform]
     - meson >=0.62
-    - pkg-config
+    - pkgconf
     - {{ compiler("c") }}
     - {{ stdlib("c") }}
   host:
@@ -48,7 +48,7 @@ test:
   imports:
     - cairo
   requires:
-    - pkg-config
+    - pkgconf
   commands:
     - python test_pycairo.py  # [win]
     # verify the pkgconfig files get installed
